@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYSTEMA // 5 КРИТИЧЕСКИХ БАГОВ ЧЕЛОВЕЧЕСКОЙ ОС</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #070709;
+      --bg-card: rgba(15, 17, 23, 0.75);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(34, 211, 238, 0.35);
+      --accent-cyan: #22D3EE;
+      --accent-red: #FF1122;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.6;
+      selection-background-color: var(--accent-cyan);
+      selection-color: #000;
+    }
+
+    /* Background Canvas */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Grid overlay */
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 7, 9, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+
+    .logo-badge .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .telemetry {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 140px 0 60px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid var(--border-accent);
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      max-width: 900px;
+    }
+
+    h1 span.highlight {
+      background: linear-gradient(135deg, #fff 30%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      color: #070709;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 16px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      border: none;
+    }
+
+    .cta-button:hover {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 35px rgba(34, 211, 238, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .cta-button.red-btn {
+      background: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 0 30px rgba(255, 17, 34, 0.4);
+    }
+    .cta-button.red-btn:hover {
+      background: #ff3344;
+      box-shadow: 0 0 45px rgba(255, 17, 34, 0.7);
+    }
+
+    /* 3D Model Control Notice */
+    .interaction-hint {
+      margin-top: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #6B7280;
+      letter-spacing: 0.05em;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 48px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Bug Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(34, 211, 238, 0.08);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .card-code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-red);
+      background: rgba(255, 17, 34, 0.1);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 17, 34, 0.25);
+    }
+
+    .card-icon {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .card-symptom {
+      background: rgba(0, 0, 0, 0.4);
+      border-left: 2px solid var(--accent-cyan);
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #D1D5DB;
+    }
+
+    /* Diagnostics Test Terminal */
+    .terminal-box {
+      background: #0B0D13;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+
+    .terminal-topbar {
+      background: #141721;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #FF5F56; }
+    .dot-yellow { background: #FFBD2E; }
+    .dot-green { background: #27C93F; }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .terminal-body {
+      padding: 36px 30px;
+    }
+
+    .test-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .test-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .test-item.selected {
+      background: rgba(255, 17, 34, 0.08);
+      border-color: rgba(255, 17, 34, 0.3);
+    }
+
+    .custom-checkbox {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .test-item.selected .custom-checkbox {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    .custom-checkbox svg {
+      display: none;
+      width: 14px;
+      height: 14px;
+      fill: #fff;
+    }
+
+    .test-item.selected .custom-checkbox svg {
+      display: block;
+    }
+
+    .test-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .terminal-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Result Panel */
+    #test-result-box {
+      display: none;
+      margin-top: 24px;
+      padding: 24px;
+      background: rgba(255, 17, 34, 0.05);
+      border: 1px solid rgba(255, 17, 34, 0.2);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    #test-result-box.show {
+      display: block;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Manual Showcase */
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(15, 17, 23, 0.6) 0%, rgba(7, 7, 9, 0.9) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 48px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 860px) {
+      .showcase {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+    }
+
+    .showcase-content h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .showcase-features {
+      list-style: none;
+      margin: 24px 0 32px;
+    }
+
+    .showcase-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .showcase-features li span.icon {
+      color: var(--accent-cyan);
+    }
+
+    .spec-table {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .spec-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .spec-table td:last-child {
+      text-align: right;
+      color: var(--accent-cyan);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 0 40px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #6B7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Three.js Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="grid-overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <div class="logo-badge">
+        <div class="status-dot"></div>
+        <span>SYSTEMA // CORE</span>
+      </div>
+      <div class="telemetry">
+        <span id="fps-counter">CPU: OPTIMAL // 60 FPS</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="tag">System Diagnostics</div>
+      <h1>5 КРИТИЧЕСКИХ БАГОВ <br><span class="highlight">ЧЕЛОВЕЧЕСКОЙ ОС</span></h1>
+      <p>
+        В природе не существует «болезней» и «прокрастинации». То, что вы называете сбоем — это аварийный скрипт адаптации био-сервера на кривой код мышления. Проверьте систему на утечки памяти прямо сейчас.
+      </p>
+      <a href="#test-section" class="cta-button">
+        <span>ЗАПУСТИТЬ ТЕСТ СИСТЕМЫ</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <div class="interaction-hint">← Вращайте 3D-сферу внимания курсором или пальцем →</div>
+    </div>
+
+    <!-- Section 1: The 5 Bugs -->
+    <section>
+      <div class="section-title">// SYSTEM STACK ERRORS</div>
+      <h2>Спецификация критических сбоев</h2>
+
+      <div class="cards-grid">
+        <!-- Bug 1 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-code">ERR_01: MEMORY_LEAK</span>
+            <span class="card-icon">01</span>
+          </div>
+          <h3>Утечка Памяти и Зомби-процессы</h3>
+          <p>Попытка удерживать открытые сессии: недосказанные диалоги, незакрытые сделки, обиды пятилетней давности. Ресурс ОЗУ выеден в ноль.</p>
+          <div class="card-symptom">Симптом: «Устал еще до того, как встал с кровати».</div>
+        </div>
+
+        <!-- Bug 2 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-code">ERR_02: THROTTLING</span>
+            <span class="card-icon">02</span>
+          </div>
+          <h3>Троттлинг и Миф о Многозадачности</h3>
+          <p>Переключение контекста обходится процессору в 23 минуты восстановления тактовой сетки. Результат — перегрев кристалла и зависание.</p>
+          <div class="card-symptom">Симптом: «Делал 10 дел, в итоге залип в стену с кофе».</div>
+        </div>
+
+        <!-- Bug 3 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-code">ERR_03: SUNK_COST</span>
+            <span class="card-icon">03</span>
+          </div>
+          <h3>Sunk Cost Fallacy</h3>
+          <p>Сжигание тактов и серверных мощностей на мертвые проекты или отношения только потому, что «туда уже вложено слишком много терабайт энергии».</p>
+          <div class="card-symptom">Симптом: Неспособность нажать force-kill процессу.</div>
+        </div>
+
+        <!-- Bug 4 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-code">ERR_04: MOCK_OBJECT</span>
+            <span class="card-icon">04</span>
+          </div>
+          <h3>Синдром Mock-объекта (200 OK vs 500)</h3>
+          <p>Внешний фасад отдает клиентам HTTP 200 OK («у меня всё под контролем»), в то время как внутренний бэкенд сыплет ошибками 500 Fatal Core Panic.</p>
+          <div class="card-symptom">Симптом: Синдром самозванца, страх «разоблачения».</div>
+        </div>
+
+        <!-- Bug 5 -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-code">ERR_05: INPUT_OVERFLOW</span>
+            <span class="card-icon">05</span>
+          </div>
+          <h3>Информационный Запор (Input &gt; Output)</h3>
+          <p>Тракт I/O забит входящими гигабайтами подкастов, курсов и видео. Скорость вывода (Output в виде релизов) равна нулю. Вздутие кэша.</p>
+          <div class="card-symptom">Симптом: Хронический потребитель чужого продакшена.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Terminal Test -->
+    <section id="test-section">
+      <div class="section-title">// RUNTIME DIAGNOSTICS</div>
+      <h2>Интерактивный тест биокомпьютера</h2>
+
+      <div class="terminal-box">
+        <div class="terminal-topbar">
+          <div class="window-dots">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+          </div>
+          <div class="terminal-title">systema@kernel:~$ ./run_diagnostics.sh</div>
+          <div></div>
+        </div>
+
+        <div class="terminal-body">
+          <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;">
+            Отметьте бинарно (Да / Нет) индикаторы, которые проявляются у вас прямо сейчас:
+          </p>
+
+          <div class="test-item" onclick="toggleTest(this)">
+            <div class="custom-checkbox">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <div class="test-text">1. Я регулярно «туплю» после 14:00, перечитывая один абзац по три раза и заливаюсь кофеином.</div>
+          </div>
+
+          <div class="test-item" onclick="toggleTest(this)">
+            <div class="custom-checkbox">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <div class="test-text">2. Я тащу на себе изживший проект или обязательства только из «жалости к потраченному времени».</div>
+          </div>
+
+          <div class="test-item" onclick="toggleTest(this)">
+            <div class="custom-checkbox">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <div class="test-text">3. Внешне меня хвалят, но внутри постоянный страх, что меня «разоблачат» как некомпетентного.</div>
+          </div>
+
+          <div class="test-item" onclick="toggleTest(this)">
+            <div class="custom-checkbox">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <div class="test-text">4. Бесконечно поглощаю контент, лекции и книги, но месяцами ничего не выпускаю в реальный продакшен.</div>
+          </div>
+
+          <div class="test-item" onclick="toggleTest(this)">
+            <div class="custom-checkbox">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <div class="test-text">5. Засыпая, тело измотано, но мозг продолжает крутить диалоги и тревожные прогнозы о будущем.</div>
+          </div>
+
+          <div class="terminal-actions">
+            <button class="cta-button" onclick="calculateTest()">ВЫЧИСЛИТЬ ТЕЛЕМЕТРИЮ ЯДРА</button>
+          </div>
+
+          <div id="test-result-box">
+            <div style="color: var(--accent-red); font-weight: 700; margin-bottom: 8px;" id="result-status"></div>
+            <div id="result-desc" style="color: #D1D5DB; margin-bottom: 16px;"></div>
+            <a href="#solution-section" class="cta-button red-btn" style="font-size: 0.85rem; padding: 12px 24px;">ПОЛУЧИТЬ ПАТЧ ЯДРА</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The Full Manual Pitch -->
+    <section id="solution-section">
+      <div class="showcase">
+        <div class="showcase-content">
+          <div class="section-title">// SYSTEM SPECIFICATION</div>
+          <h3>Чтение логов не чинит сервер</h3>
+          <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 20px;">
+            Знание о том, что у вас протекает память, не останавливает утечку. Чтение устройства парашюта не спасет при свободном падении, если за спиной нет ранца.
+          </p>
+          <p style="color: var(--text-muted); font-size: 1rem;">
+            Мы упаковали полный фундамент Человеческой ОС в 65-страничный Инженерный Мануал и Свод из 26 Протоколов.
+          </p>
+
+          <ul class="showcase-features">
+            <li><span class="icon">✓</span> <span>Права Root Access вместо режима Guest User</span></li>
+            <li><span class="icon">✓</span> <span>Протокол 1.01–5.25: перехват соматических аварий</span></li>
+            <li><span class="icon">✓</span> <span>Справочник сбоев BIOS: прямая расшифровка тела</span></li>
+            <li><span class="icon">✓</span> <span>Zero Trust архитектура мышления</span></li>
+          </ul>
+
+          <a href="https://t.me/SystemaTerminalBot" target="_blank" class="cta-button red-btn">
+            <span>СКАЧАТЬ МИНИ-ГАЙД В TELEGRAM</span>
+          </a>
+        </div>
+
+        <div style="background: rgba(0,0,0,0.5); padding: 24px; border-radius: 12px; border: 1px solid var(--border);">
+          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 16px;">
+            $ cat /root/specs.json
+          </div>
+          <table class="spec-table">
+            <tr><td>Архитектура:</td><td>Человеческая ОС (SYSTEMA)</td></tr>
+            <tr><td>Версия ядра:</td><td>3.8 Root Edition</td></tr>
+            <tr><td>Протоколы:</td><td>26 бинарных регламентов (1.01–5.25)</td></tr>
+            <tr><td>Справочник BIOS:</td><td>Полный аудит Hardware (ЖКТ/Шея/Кожа)</td></tr>
+            <tr><td>Эзотерика и вода:</td><td>0.00% (Strict Compiler Checked)</td></tr>
+            <tr><td>Статус сборки:</td><td>STABLE // READY FOR PRODUCTION</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>SYSTEMA // THE ARCHITECT // ВСЕ ПРАВА ЗАЩИЩЕНЫ АРХИТЕКТУРОЙ СУВЕРЕНИТЕТА</p>
+      <p style="margin-top: 8px;">Выполняется на правах sudo. Документация не является медицинской рекомендацией.</p>
+    </footer>
+
+  </div>
+
+  <!-- Three.js 3D Interactive Sphere Simulation -->
+  <script>
+    let scene, camera, renderer, sphere, innerMesh, particleSystem;
+    let targetRotationX = 0, targetRotationY = 0;
+    let mouseX = 0, mouseY = 0;
+    const windowHalfX = window.innerWidth / 2;
+    const windowHalfY = window.innerHeight / 2;
+
+    function init3D() {
+      const canvas = document.getElementById('bg-canvas');
+      scene = new THREE.Scene();
+      
+      camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 28;
+
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Outer Wireframe Sphere (DMZ Perimeter)
+      const sphereGeo = new THREE.IcosahedronGeometry(10, 3);
+      const wireframeMat = new THREE.MeshBasicMaterial({
+        color: 0x22D3EE,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.18
+      });
+      sphere = new THREE.Mesh(sphereGeo, wireframeMat);
+      scene.add(sphere);
+
+      // Inner Dense Sphere (Core)
+      const innerGeo = new THREE.IcosahedronGeometry(6, 2);
+      const innerMat = new THREE.MeshBasicMaterial({
+        color: 0xFF1122,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.12
+      });
+      innerMesh = new THREE.Mesh(innerGeo, innerMat);
+      scene.add(innerMesh);
+
+      // Particle Field
+      const particlesGeo = new THREE.BufferGeometry();
+      const count = 500;
+      const positions = new Float32Array(count * 3);
+
+      for (let i = 0; i < count * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 80;
+        positions[i+1] = (Math.random() - 0.5) * 80;
+        positions[i+2] = (Math.random() - 0.5) * 80;
+      }
+      particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+      const particlesMat = new THREE.PointsMaterial({
+        color: 0x22D3EE,
+        size: 0.25,
+        transparent: true,
+        opacity: 0.4
+      });
+      particleSystem = new THREE.Points(particlesGeo, particlesMat);
+      scene.add(particleSystem);
+
+      // Event listeners
+      document.addEventListener('mousemove', onDocumentMouseMove, false);
+      window.addEventListener('resize', onWindowResize, false);
+      window.addEventListener('scroll', onScrollMove, false);
+
+      animate();
+    }
+
+    function onDocumentMouseMove(event) {
+      mouseX = (event.clientX - windowHalfX) * 0.001;
+      mouseY = (event.clientY - windowHalfY) * 0.001;
+    }
+
+    function onScrollMove() {
+      const scrollY = window.scrollY;
+      sphere.position.y = scrollY * 0.008;
+      innerMesh.position.y = scrollY * 0.008;
+      sphere.rotation.x = scrollY * 0.001;
+    }
+
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Smooth rotation based on mouse
+      targetRotationY += (mouseX - targetRotationY) * 0.05;
+      targetRotationX += (mouseY - targetRotationX) * 0.05;
+
+      sphere.rotation.y += 0.002 + targetRotationY * 0.05;
+      sphere.rotation.x += 0.001 + targetRotationX * 0.05;
+
+      innerMesh.rotation.y -= 0.003;
+      innerMesh.rotation.z += 0.002;
+
+      particleSystem.rotation.y += 0.0005;
+
+      renderer.render(scene, camera);
+    }
+
+    // Interactive Test Logic
+    function toggleTest(el) {
+      el.classList.toggle('selected');
+    }
+
+    function calculateTest() {
+      const items = document.querySelectorAll('.test-item.selected');
+      const score = items.length;
+      const resBox = document.getElementById('test-result-box');
+      const resStatus = document.getElementById('result-status');
+      const resDesc = document.getElementById('result-desc');
+
+      resBox.classList.add('show');
+
+      if (score >= 2) {
+        resStatus.innerHTML = `[CRITICAL ALERT] ОБНАРУЖЕНО ${score}/5 АВАРИЙНЫХ СКРИПТОВ (SCORE: VULNERABLE)`;
+        resDesc.innerHTML = `
+          Ваше процессорное время сжигается в холостых фоновых процессах. 
+          Шина данных перегружена, троттлинг снизил вашу рабочую частоту более чем на 40%.
+          Необходим немедленный сброс сессий и инсталляция чистого ядра.
+        `;
+      } else {
+        resStatus.innerHTML = `[SYSTEM WARNING] ОБНАРУЖЕНО ${score}/5 УЯЗВИМОСТЕЙ (STATUS: ACCEPTABLE)`;
+        resDesc.innerHTML = `
+          Критических утечек не зафиксировано, однако превентивные протоколы 1.01 и 2.06 рекомендованы для закрепления демилитаризованной зоны внимания.
+        `;
+      }
+    }
+
+    window.onload = init3D;
+  </script>
+</body>
+</html>
+
