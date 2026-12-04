@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Статьи и разборы сбоев — SYSTEMA</title>
+  <meta name="description" content="Все статьи и инженерные разборы SYSTEMA: выгорание, прокрастинация, троттлинг после 14:00, синдром самозванца и соматические реакции.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #12161c;
+      --border: #232a35;
+      --text: #e6ebf2;
+      --muted: #8b95a5;
+      --accent: #ff4d4d;
+      --cyan: #00e5ff;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.7;
+      padding: 40px 20px 80px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover { color: var(--text); }
+    .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(255, 77, 77, 0.1);
+      border: 1px solid rgba(255, 77, 77, 0.25);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 32px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: block;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--cyan); }
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .card-link { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="../index.html">← SYSTEMA // Главная</a>
+      <span>[KNOWLEDGE_BASE]</span>
+    </nav>
+
+    <div class="tag">[KNOWLEDGE_BASE]: ВСЕ СТАТЬИ</div>
+    <h1>Статьи и разборы сбоев</h1>
+
+    <div class="grid">
+      <a href="jaw-stomach-conflict.html" class="card">
+        <div class="card-tag">[I/O_BUFFER_FAULT]</div>
+        <div class="card-title">Почему от рабочего стресса сжимает челюсти и сводит желудок: «Конфликт Куска»</div>
+        <div class="card-link">Читать разбор →</div>
+      </a>
+      <a href="impostor-zero-trust.html" class="card">
+        <div class="card-tag">[PERIMETER_VIOLATION]</div>
+        <div class="card-title">Синдром самозванца в IT: почему фасад 200 OK сжигает больше энергии, чем сама работа</div>
+        <div class="card-link">Читать разбор →</div>
+      </a>
+      <a href="reptile-neck.html" class="card">
+        <div class="card-tag">[STRUCTURAL_INTEGRITY]</div>
+        <div class="card-title">Почему от стресса на работе каменеет шея и плечи: логика рептильного мозга</div>
+        <div class="card-link">Читать разбор →</div>
+      </a>
+      <a href="throttling-1400.html" class="card">
+        <div class="card-tag">[MEMORY_LEAK]</div>
+        <div class="card-title">Почему после 14:00 падает концентрация и мозг уходит в троттлинг</div>
+        <div class="card-link">Читать разбор →</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
