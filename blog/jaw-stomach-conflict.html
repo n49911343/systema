@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Почему от стресса сжимает челюсти и сводит желудок: «Конфликт Куска» — SYSTEMA</title>
+  <meta name="description" content="Инженерный разбор того, почему при рабочих конфликтах и дедлайнах появляется спазм в желудке и дневной бруксизм, и как закрыть зависший выбор.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Почему от рабочего стресса сжимает челюсти и сводит желудок: «Конфликт Куска»",
+    "description": "Разбор связи между подавленными рабочими решениями, сжатием челюстей и спазмом ЖКТ.",
+    "author": {
+      "@type": "Organization",
+      "name": "SYSTEMA // КОД ДОСТУПА"
+    },
+    "mainEntityOfPage": "https://n49911343.github.io/systema/blog/jaw-stomach-conflict.html",
+    "inLanguage": "ru"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #12161c;
+      --border: #232a35;
+      --text: #e6ebf2;
+      --muted: #8b95a5;
+      --accent: #ff4d4d;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      padding: 40px 20px 80px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav a:hover { color: var(--text); }
+    .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(255, 77, 77, 0.1);
+      border: 1px solid rgba(255, 77, 77, 0.25);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 40px 0 16px;
+      color: #ffffff;
+    }
+    p {
+      margin-bottom: 18px;
+      color: #cdd5e0;
+      font-size: 1.05rem;
+    }
+    p a {
+      color: #e6ebf2;
+      text-decoration: underline;
+    }
+    .callout {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 18px 22px;
+      margin: 28px 0;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.98rem;
+      color: #dce3ec;
+    }
+    .cta-box {
+      margin-top: 48px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .cta-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .cta-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 24px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .cta-btn:hover { opacity: 0.9; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: rgba(255,255,255,0.07);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="../index.html">← SYSTEMA // Главная</a>
+      <span>[TRACE]: I/O_BUFFER_FAULT</span>
+    </nav>
+
+    <div class="tag">Разбор ядра // ЖКТ и челюсти</div>
+    <h1>Почему от рабочего стресса сжимает челюсти и сводит желудок: «Конфликт Куска»</h1>
+
+    <p>Бывает, что день проходит за обычным ноутбуком, еда была вполне диетической, а к вечеру желудок стоит колом, и зубы сжаты так, будто вы весь день держали ими канат. Самое забавное, что мы часто даже не замечаем этого момента: просто в какой-то паузе между созвонами ловим себя на том, что челюсти намертво сомкнуты.</p>
+
+    <p>С точки зрения архитектуры тела, у этого сбоя есть очень конкретная причина. Пищеварительная система и мозг связаны напрямую через блуждающий нерв — в медицине это называют <a href="https://www.health.harvard.edu/diseases-and-conditions/the-gut-brain-connection" target="_blank" rel="noopener">осью «мозг–кишечник» (gut-brain connection)</a>. Когда нервная система считывает стресс, кровь мгновенно отливает от желудка, а гладкая мускулатура сжимается.</p>
+
+    <h2>Что такое «Конфликт Куска»</h2>
+
+    <p>Для древних отделов мозга любая информация, деньги, оффер или навязанная задача — это такой же «кусок», как еда. Его нужно либо проглотить и усвоить, либо вовремя выплюнуть.</p>
+
+    <p>Проблема начинается там, где выбор зависает. Например, вы очень хотите получить важный проект или повышение, но не решаетесь сделать шаг. Или наоборот — вам впихивают токсичную задачу, неудобный созвон, чужую ответственность, а вы из вежливости молчите и «проглатываете» это. В ответ жевательные мышцы и пищевод буквально встают в спазм, пытаясь не пропустить «несъедобное» внутрь.</p>
+
+    <div class="callout">
+      Пока решение не принято, тело продолжает «пережёвывать» ситуацию вхолостую. Челюсти держат оборону, а желудок ждёт, чем закончится конфликт.
+    </div>
+
+    <h2>Как обычно закрывают этот сбой</h2>
+
+    <p>На уровне физики в моменте помогает простое переключение: мягко коснуться кончиком языка нёба сразу за верхними зубами (это рефлекторно размыкает челюсти) и сделать несколько спокойных выдохов животом.</p>
+
+    <p>А на уровне самой причины работает закрытие зависшего выбора. Когда появляется ясность — либо сделать первый конкретный шаг к нужному ресурсу, либо честно отказаться от навязанного «спама» — сигнал тревоги снимается, и тело само отпускает спазм.</p>
+
+    <div class="cta-box">
+      <h3>Если хочется проверить такой подход на себе</h3>
+      <p>В нашем Telegram-боте <code>@SystemaTerminalBot</code> собраны несколько рабочих инструментов, которые можно просто покрутить, примерить на себя живого и спокойно понять, откликается вам наша система или нет. Без спешки и обязательств.</p>
+      <a href="https://t.me/SystemaTerminalBot" target="_blank" class="cta-btn">Открыть @SystemaTerminalBot</a>
+    </div>
+  </div>
+</body>
+</html>

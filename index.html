@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SYSTEMA // 5 КРИТИЧЕСКИХ БАГОВ ЧЕЛОВЕЧЕСКОЙ ОС</title>
-  
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap"
+    rel="stylesheet">
+
   <!-- Three.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
@@ -61,7 +64,7 @@
       left: 0;
       width: 100vw;
       height: 100vh;
-      background-image: 
+      background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
       background-size: 40px 40px;
@@ -120,8 +123,17 @@
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
     }
 
     .telemetry {
@@ -210,6 +222,7 @@
       color: #fff;
       box-shadow: 0 0 30px rgba(255, 17, 34, 0.4);
     }
+
     .cta-button.red-btn:hover {
       background: #ff3344;
       box-shadow: 0 0 45px rgba(255, 17, 34, 0.7);
@@ -335,7 +348,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
 
     .terminal-topbar {
@@ -357,9 +370,18 @@
       height: 10px;
       border-radius: 50%;
     }
-    .dot-red { background: #FF5F56; }
-    .dot-yellow { background: #FFBD2E; }
-    .dot-green { background: #27C93F; }
+
+    .dot-red {
+      background: #FF5F56;
+    }
+
+    .dot-yellow {
+      background: #FFBD2E;
+    }
+
+    .dot-green {
+      background: #27C93F;
+    }
 
     .terminal-title {
       font-family: var(--font-mono);
@@ -456,8 +478,15 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Manual Showcase */
@@ -546,6 +575,7 @@
   <meta name="yandex-verification" content="8b8614d14060cc98" />
   <meta name="google-site-verification" content="tfqP9_y3CfJJXiYJpVTs1zV4zZ8tKdZMKd_XhoGQu8s" />
 </head>
+
 <body>
 
   <!-- Three.js Canvas -->
@@ -572,11 +602,14 @@
       <div class="tag">System Diagnostics</div>
       <h1>5 КРИТИЧЕСКИХ БАГОВ <br><span class="highlight">ЧЕЛОВЕЧЕСКОЙ ОС</span></h1>
       <p>
-        В природе не существует «болезней» и «прокрастинации». То, что вы называете сбоем — это аварийный скрипт адаптации био-сервера на кривой код мышления. Проверьте систему на утечки памяти прямо сейчас.
+        В природе не существует «болезней» и «прокрастинации». То, что вы называете сбоем — это аварийный скрипт
+        адаптации био-сервера на кривой код мышления. Проверьте систему на утечки памяти прямо сейчас.
       </p>
       <a href="#test-section" class="cta-button">
         <span>ЗАПУСТИТЬ ТЕСТ СИСТЕМЫ</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
       </a>
       <div class="interaction-hint">← Вращайте 3D-сферу внимания курсором или пальцем →</div>
     </div>
@@ -594,7 +627,8 @@
             <span class="card-icon">01</span>
           </div>
           <h3>Утечка Памяти и Зомби-процессы</h3>
-          <p>Попытка удерживать открытые сессии: недосказанные диалоги, незакрытые сделки, обиды пятилетней давности. Ресурс ОЗУ выеден в ноль.</p>
+          <p>Попытка удерживать открытые сессии: недосказанные диалоги, незакрытые сделки, обиды пятилетней давности.
+            Ресурс ОЗУ выеден в ноль.</p>
           <div class="card-symptom">Симптом: «Устал еще до того, как встал с кровати».</div>
         </div>
 
@@ -605,7 +639,8 @@
             <span class="card-icon">02</span>
           </div>
           <h3>Троттлинг и Миф о Многозадачности</h3>
-          <p>Переключение контекста обходится процессору в 23 минуты восстановления тактовой сетки. Результат — перегрев кристалла и зависание.</p>
+          <p>Переключение контекста обходится процессору в 23 минуты восстановления тактовой сетки. Результат — перегрев
+            кристалла и зависание.</p>
           <div class="card-symptom">Симптом: «Делал 10 дел, в итоге залип в стену с кофе».</div>
         </div>
 
@@ -616,7 +651,8 @@
             <span class="card-icon">03</span>
           </div>
           <h3>Sunk Cost Fallacy</h3>
-          <p>Сжигание тактов и серверных мощностей на мертвые проекты или отношения только потому, что «туда уже вложено слишком много терабайт энергии».</p>
+          <p>Сжигание тактов и серверных мощностей на мертвые проекты или отношения только потому, что «туда уже вложено
+            слишком много терабайт энергии».</p>
           <div class="card-symptom">Симптом: Неспособность нажать force-kill процессу.</div>
         </div>
 
@@ -627,7 +663,8 @@
             <span class="card-icon">04</span>
           </div>
           <h3>Синдром Mock-объекта (200 OK vs 500)</h3>
-          <p>Внешний фасад отдает клиентам HTTP 200 OK («у меня всё под контролем»), в то время как внутренний бэкенд сыплет ошибками 500 Fatal Core Panic.</p>
+          <p>Внешний фасад отдает клиентам HTTP 200 OK («у меня всё под контролем»), в то время как внутренний бэкенд
+            сыплет ошибками 500 Fatal Core Panic.</p>
           <div class="card-symptom">Симптом: Синдром самозванца, страх «разоблачения».</div>
         </div>
 
@@ -638,7 +675,8 @@
             <span class="card-icon">05</span>
           </div>
           <h3>Информационный Запор (Input &gt; Output)</h3>
-          <p>Тракт I/O забит входящими гигабайтами подкастов, курсов и видео. Скорость вывода (Output в виде релизов) равна нулю. Вздутие кэша.</p>
+          <p>Тракт I/O забит входящими гигабайтами подкастов, курсов и видео. Скорость вывода (Output в виде релизов)
+            равна нулю. Вздутие кэша.</p>
           <div class="card-symptom">Симптом: Хронический потребитель чужого продакшена.</div>
         </div>
       </div>
@@ -667,37 +705,52 @@
 
           <div class="test-item" onclick="toggleTest(this)">
             <div class="custom-checkbox">
-              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
             </div>
-            <div class="test-text">1. Я регулярно «туплю» после 14:00, перечитывая один абзац по три раза и заливаюсь кофеином.</div>
+            <div class="test-text">1. Я регулярно «туплю» после 14:00, перечитывая один абзац по три раза и заливаюсь
+              кофеином.</div>
           </div>
 
           <div class="test-item" onclick="toggleTest(this)">
             <div class="custom-checkbox">
-              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
             </div>
-            <div class="test-text">2. Я тащу на себе изживший проект или обязательства только из «жалости к потраченному времени».</div>
+            <div class="test-text">2. Я тащу на себе изживший проект или обязательства только из «жалости к потраченному
+              времени».</div>
           </div>
 
           <div class="test-item" onclick="toggleTest(this)">
             <div class="custom-checkbox">
-              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
             </div>
-            <div class="test-text">3. Внешне меня хвалят, но внутри постоянный страх, что меня «разоблачат» как некомпетентного.</div>
+            <div class="test-text">3. Внешне меня хвалят, но внутри постоянный страх, что меня «разоблачат» как
+              некомпетентного.</div>
           </div>
 
           <div class="test-item" onclick="toggleTest(this)">
             <div class="custom-checkbox">
-              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
             </div>
-            <div class="test-text">4. Бесконечно поглощаю контент, лекции и книги, но месяцами ничего не выпускаю в реальный продакшен.</div>
+            <div class="test-text">4. Бесконечно поглощаю контент, лекции и книги, но месяцами ничего не выпускаю в
+              реальный продакшен.</div>
           </div>
 
           <div class="test-item" onclick="toggleTest(this)">
             <div class="custom-checkbox">
-              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
             </div>
-            <div class="test-text">5. Засыпая, тело измотано, но мозг продолжает крутить диалоги и тревожные прогнозы о будущем.</div>
+            <div class="test-text">5. Засыпая, тело измотано, но мозг продолжает крутить диалоги и тревожные прогнозы о
+              будущем.</div>
           </div>
 
           <div class="terminal-actions">
@@ -707,7 +760,8 @@
           <div id="test-result-box">
             <div style="color: var(--accent-red); font-weight: 700; margin-bottom: 8px;" id="result-status"></div>
             <div id="result-desc" style="color: #D1D5DB; margin-bottom: 16px;"></div>
-            <a href="#solution-section" class="cta-button red-btn" style="font-size: 0.85rem; padding: 12px 24px;">ПОЛУЧИТЬ ПАТЧ ЯДРА</a>
+            <a href="#solution-section" class="cta-button red-btn"
+              style="font-size: 0.85rem; padding: 12px 24px;">ПОЛУЧИТЬ ПАТЧ ЯДРА</a>
           </div>
         </div>
       </div>
@@ -720,7 +774,8 @@
           <div class="section-title">// SYSTEM SPECIFICATION</div>
           <h3>Чтение логов не чинит сервер</h3>
           <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 20px;">
-            Знание о том, что у вас протекает память, не останавливает утечку. Чтение устройства парашюта не спасет при свободном падении, если за спиной нет ранца.
+            Знание о том, что у вас протекает память, не останавливает утечку. Чтение устройства парашюта не спасет при
+            свободном падении, если за спиной нет ранца.
           </p>
           <p style="color: var(--text-muted); font-size: 1rem;">
             Мы упаковали полный фундамент Человеческой ОС в 65-страничный Инженерный Мануал и Свод из 26 Протоколов.
@@ -739,16 +794,35 @@
         </div>
 
         <div style="background: rgba(0,0,0,0.5); padding: 24px; border-radius: 12px; border: 1px solid var(--border);">
-          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 16px;">
+          <div
+            style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 16px;">
             $ cat /root/specs.json
           </div>
           <table class="spec-table">
-            <tr><td>Архитектура:</td><td>Человеческая ОС (SYSTEMA)</td></tr>
-            <tr><td>Версия ядра:</td><td>3.8 Root Edition</td></tr>
-            <tr><td>Протоколы:</td><td>26 бинарных регламентов (1.01–5.25)</td></tr>
-            <tr><td>Справочник BIOS:</td><td>Полный аудит Hardware (ЖКТ/Шея/Кожа)</td></tr>
-            <tr><td>Эзотерика и вода:</td><td>0.00% (Strict Compiler Checked)</td></tr>
-            <tr><td>Статус сборки:</td><td>STABLE // READY FOR PRODUCTION</td></tr>
+            <tr>
+              <td>Архитектура:</td>
+              <td>Человеческая ОС (SYSTEMA)</td>
+            </tr>
+            <tr>
+              <td>Версия ядра:</td>
+              <td>3.8 Root Edition</td>
+            </tr>
+            <tr>
+              <td>Протоколы:</td>
+              <td>26 бинарных регламентов (1.01–5.25)</td>
+            </tr>
+            <tr>
+              <td>Справочник BIOS:</td>
+              <td>Полный аудит Hardware (ЖКТ/Шея/Кожа)</td>
+            </tr>
+            <tr>
+              <td>Эзотерика и вода:</td>
+              <td>0.00% (Strict Compiler Checked)</td>
+            </tr>
+            <tr>
+              <td>Статус сборки:</td>
+              <td>STABLE // READY FOR PRODUCTION</td>
+            </tr>
           </table>
         </div>
       </div>
@@ -759,22 +833,35 @@
       <div class="section-header" style="margin-bottom: 28px;">
         <div class="tag" style="margin-bottom: 12px;">[KNOWLEDGE_BASE]: РАЗБОРЫ ЯДРА</div>
         <h2 style="font-size: 1.7rem; margin-bottom: 8px;">Статьи и разборы сбоев</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">Спокойный инженерный взгляд на выгорание, зажимы в теле и синдром самозванца.</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Спокойный инженерный взгляд на выгорание, зажимы в теле
+          и синдром самозванца.</p>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
-        <a href="blog/throttling-1400.html" style="display: block; padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit;">
-          <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-cyan); margin-bottom: 8px;">[MEMORY_LEAK]</div>
-          <div style="font-weight: 600; font-size: 1.02rem; margin-bottom: 8px; line-height: 1.4;">Почему после 14:00 падает концентрация и мозг уходит в троттлинг</div>
+        <a href="blog/throttling-1400.html"
+          style="display: block; padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit;">
+          <div
+            style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-cyan); margin-bottom: 8px;">
+            [MEMORY_LEAK]</div>
+          <div style="font-weight: 600; font-size: 1.02rem; margin-bottom: 8px; line-height: 1.4;">Почему после 14:00
+            падает концентрация и мозг уходит в троттлинг</div>
           <div style="font-size: 0.85rem; color: var(--text-muted);">Читать разбор →</div>
         </a>
-        <a href="blog/reptile-neck.html" style="display: block; padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit;">
-          <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-cyan); margin-bottom: 8px;">[STRUCTURAL_INTEGRITY]</div>
-          <div style="font-weight: 600; font-size: 1.02rem; margin-bottom: 8px; line-height: 1.4;">Почему от стресса на работе каменеет шея и плечи: логика рептильного мозга</div>
+        <a href="blog/reptile-neck.html"
+          style="display: block; padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit;">
+          <div
+            style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-cyan); margin-bottom: 8px;">
+            [STRUCTURAL_INTEGRITY]</div>
+          <div style="font-weight: 600; font-size: 1.02rem; margin-bottom: 8px; line-height: 1.4;">Почему от стресса на
+            работе каменеет шея и плечи: логика рептильного мозга</div>
           <div style="font-size: 0.85rem; color: var(--text-muted);">Читать разбор →</div>
         </a>
-        <a href="blog/impostor-zero-trust.html" style="display: block; padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit;">
-          <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-cyan); margin-bottom: 8px;">[PERIMETER_VIOLATION]</div>
-          <div style="font-weight: 600; font-size: 1.02rem; margin-bottom: 8px; line-height: 1.4;">Синдром самозванца в IT: почему фасад 200 OK сжигает больше энергии, чем сама работа</div>
+        <a href="blog/impostor-zero-trust.html"
+          style="display: block; padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: inherit;">
+          <div
+            style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-cyan); margin-bottom: 8px;">
+            [PERIMETER_VIOLATION]</div>
+          <div style="font-weight: 600; font-size: 1.02rem; margin-bottom: 8px; line-height: 1.4;">Синдром самозванца в
+            IT: почему фасад 200 OK сжигает больше энергии, чем сама работа</div>
           <div style="font-size: 0.85rem; color: var(--text-muted);">Читать разбор →</div>
         </a>
       </div>
@@ -799,7 +886,7 @@
     function init3D() {
       const canvas = document.getElementById('bg-canvas');
       scene = new THREE.Scene();
-      
+
       camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
       camera.position.z = 28;
 
@@ -836,8 +923,8 @@
 
       for (let i = 0; i < count * 3; i += 3) {
         positions[i] = (Math.random() - 0.5) * 80;
-        positions[i+1] = (Math.random() - 0.5) * 80;
-        positions[i+2] = (Math.random() - 0.5) * 80;
+        positions[i + 1] = (Math.random() - 0.5) * 80;
+        positions[i + 2] = (Math.random() - 0.5) * 80;
       }
       particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
@@ -926,5 +1013,5 @@
     window.onload = init3D;
   </script>
 </body>
-</html>
 
+</html>
