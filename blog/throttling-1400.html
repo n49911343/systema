@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Почему после 14:00 падает концентрация и мозг уходит в троттлинг — SYSTEMA</title>
+  <meta name="description" content="Инженерный разбор того, почему к двум часам дня голова перестаёт соображать, откуда берётся утечка оперативной памяти и как выгружать фоновые процессы без насилия над собой.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Почему после 14:00 падает концентрация и мозг уходит в троттлинг",
+    "description": "Инженерный разбор утечки оперативной памяти в нервной системе: почему к обеду падает фокус и что с этим делать.",
+    "author": {
+      "@type": "Organization",
+      "name": "SYSTEMA // КОД ДОСТУПА"
+    },
+    "mainEntityOfPage": "https://n49911343.github.io/systema/blog/throttling-1400.html",
+    "inLanguage": "ru"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #12161c;
+      --border: #232a35;
+      --text: #e6ebf2;
+      --muted: #8b95a5;
+      --accent: #ff4d4d;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      padding: 40px 20px 80px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav a:hover { color: var(--text); }
+    .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(255, 77, 77, 0.1);
+      border: 1px solid rgba(255, 77, 77, 0.25);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 40px 0 16px;
+      color: #ffffff;
+    }
+    p {
+      margin-bottom: 18px;
+      color: #cdd5e0;
+      font-size: 1.05rem;
+    }
+    .callout {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 18px 22px;
+      margin: 28px 0;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.98rem;
+      color: #dce3ec;
+    }
+    .cta-box {
+      margin-top: 48px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .cta-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .cta-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 24px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .cta-btn:hover { opacity: 0.9; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: rgba(255,255,255,0.07);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="../index.html">← SYSTEMA // Главная</a>
+      <span>[TRACE]: MEMORY_LEAK</span>
+    </nav>
+
+    <div class="tag">Разбор ядра // Концентрация и выгорание</div>
+    <h1>Почему после 14:00 падает концентрация и мозг уходит в троттлинг</h1>
+
+    <p>Знакомая картина: утро начинается бодро, кофе ещё тёплый, в голове есть план. А к двум часам дня вы обнаруживаете себя за перечитыванием одного и того же абзаца в третий раз. Вроде и спали нормально, и ничего тяжёлого не таскали, а процессор уже сбрасывает частоты.</p>
+
+    <p>Когда я впервые столкнулся с этим как человек с архитектурным мышлением, первой реакцией было привычное «надо просто собраться». Залить сверху ещё один эспрессо, открыть трекер задач и надавить силой воли. Спойлер: на продакшене это почему-то не работает. Если сервер греется и падает в троттлинг, кричать на него или подливать топливо бессмысленно — стоит заглянуть в логи.</p>
+
+    <h2>Откуда берётся утечка памяти</h2>
+
+    <p>Наш мозг устроен довольно прагматично. Любая незавершённая история — непрочитанное сообщение в мессенджере, подвисший ответ заказчику, недосказанный разговор или задача без понятного следующего шага — не исчезает сама по себе. Она остаётся висеть в оперативной памяти как фоновый зомби-процесс.</p>
+
+    <p>Каждое переключение контекста между такими процессами стоит дорого — по исследованиям, на возврат в глубокий фокус уходит до 23 минут. К обеду таких «вкладок» в фоне накапливается столько, что оперативка забивается под завязку. И мозг делает единственное разумное действие: включает режим энергосбережения. Снаружи это выглядит как лень, прокрастинация или внезапное желание полистать ленту.</p>
+
+    <div class="callout">
+      Ночью происходит ровно то же самое: пока фоновые потоки не выгружены, система не может спокойно уйти в Sleep Mode. Отсюда и странная бессонница при абсолютно пустом календаре.
+    </div>
+
+    <h2>Почему советы «просто отдохни» не спасают</h2>
+
+    <p>Можно уехать на выходные, выключить уведомления и даже лежать на диване. Но если все эти незакрытые циклы остались в оперативной памяти, фон продолжает крутиться. Тело отдыхает, а процессор всё ещё молотит вхолостую.</p>
+
+    <h2>Как обычно возвращают ресурс системе</h2>
+
+    <p>Вместо борьбы с собой гораздо спокойнее работает обычная техническая гигиена. В SYSTEMA мы называем это сбросом сессий:</p>
+
+    <p><strong>1. Выгрузка процессов на внешний диск.</strong> Когда всё, что крутится в голове, за пару минут переносится на обычный лист бумаги или в заметку, мозг получает сигнал: данные сохранены, держать их в оперативке больше не нужно. Напряжение заметно спадает уже на этом шаге.</p>
+
+    <p><strong>2. Короткая физическая перезагрузка.</strong> Прогулка на 3–5 минут без телефона и несколько спокойных длинных выдохов (когда выдох чуть длиннее вдоха) помогают нервной системе сбросить накопленный кортизол и вернуть префронтальной коре рабочий ресурс.</p>
+
+    <div class="cta-box">
+      <h3>Если хочется проверить такой подход на себе</h3>
+      <p>В нашем Telegram-боте <code>@SystemaTerminalBot</code> собраны короткие соматические протоколы (включая «Правило 90 секунд») и CLI-дебаггер тела — без эзотерики и навязчивых продаж.</p>
+      <a href="https://t.me/SystemaTerminalBot" target="_blank" class="cta-btn">Открыть @SystemaTerminalBot</a>
+    </div>
+  </div>
+</body>
+</html>
